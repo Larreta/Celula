@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-theme="oceano">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Exposición interactiva de biología: ciclo celular, mitosis, meiosis, gametogénesis y fecundación. Laboratorios 3D explicados paso a paso.">
+<title>Atlas celular · Medicina</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%230e6b68'/%3E%3Cellipse cx='32' cy='32' rx='13' ry='21' fill='none' stroke='%23a9f2d6' stroke-width='3' transform='rotate(35 32 32)'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ffa68c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilos.css">
+<script defer src="vendor/three.min.js"></script><script defer src="contenido.js"></script><script defer src="laboratorio.js"></script><script defer src="atlas.js"></script><script defer src="recursos.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+<button id="menuBtn" class="iconbtn" aria-label="Abrir menú de temas" aria-expanded="false">☰</button>
+<a class="brand" href="#inicio" aria-label="BioLab, inicio"><span class="brandmark">◉</span><span>Atlas<span class="brandlight">Celular</span><small>ATLAS PARA MEDICINA</small></span></a>
+<div class="course"><span>Medicina · Biología</span><strong>Ciclo celular</strong></div>
+<div class="header-actions"><button id="coverageBtn" class="quiet">Mapa del Word</button><button id="quizBtn" class="quiet">Autoevaluación <span class="count">15</span></button><button id="pdfBtn" class="quiet">↓ <span>Guion PDF</span></button><button id="presentBtn" class="primary">⛶ <span>Exponer</span></button></div>
+</header>
+<div id="scrim" hidden></div>
+<div class="workspace">
+<aside class="sidebar" id="sidebar" aria-label="Temario y preferencias">
+<div class="sidebar-head"><span class="eyebrow">RECORRIDO GUIADO</span><strong>Explora. Comprende.<br>Explica.</strong></div>
+<nav id="topics" aria-label="Temas de la exposición"></nav>
+<div class="sidebar-bottom"><label class="eyebrow" for="theme">APARIENCIA</label><select id="theme"><option value="oceano">Océano · verde y coral</option><option value="violeta">Violeta · lavanda</option><option value="ambar">Ámbar · cálido</option><option value="noche">Noche · alto contraste</option></select><button id="sourceBtn" class="source-link">Fuentes y precisiones científicas ↗</button></div>
+</aside>
+<main id="main">
+<div class="chapter-head"><div><span id="section" class="eyebrow"></span><h1 id="topicTitle"></h1></div><span id="topicCount" class="chapter-count"></span></div>
+<div class="learning-grid">
+<section class="explanation" aria-label="Explicación del tema">
+<div class="view-tabs" role="group" aria-label="Tipo de explicación"><button id="slideBtn" class="tab active" aria-pressed="true">Para exponer</button><button id="studyBtn" class="tab" aria-pressed="false">Para estudiar</button></div>
+<div class="explanation-scroll" id="explanationScroll">
+<div id="slideContent"><span id="stepBadge" class="step-badge"></span><h2 id="stageTitle"></h2><p id="brief" class="brief"></p><div class="takeaway"><span>LA IDEA CLAVE</span><p id="takeaway"></p></div><div class="slide-hint">Elige una estructura en el modelo para conocer su nombre y función.</div></div>
+<div id="studyContent" hidden></div>
+<div id="notes" class="notes" hidden><span class="eyebrow">GUION DEL EXPOSITOR</span><p id="noteText"></p></div>
+</div>
+<div class="explanation-footer"><button id="notesBtn" class="textbtn" aria-expanded="false">▤ Ver mis notas</button><button id="topicPdf" class="textbtn">↓ PDF del tema</button></div>
+</section>
+<section class="laboratory" aria-label="Laboratorio tridimensional">
+<div class="lab-header"><div><span class="live-dot"></span><strong>Laboratorio 3D</strong><span class="model-type">MODELO DIDÁCTICO</span></div><button id="bookBtn" class="bookbtn">Ver libro ↗</button><button id="helpBtn" class="iconbtn" aria-label="Cómo manipular el laboratorio">?</button></div>
+<div class="stage" id="stage"><canvas id="canvas" aria-label="Modelo 3D: arrastra para girar; usa los botones para acercar o alejar" tabindex="0"></canvas><svg id="labelLeaders" aria-hidden="true"></svg><div id="labels" aria-hidden="true"></div><div id="mechanism" class="mechanism" hidden></div><div class="stage-caption" id="sceneCaption"></div><div id="labError" class="lab-error" hidden></div>
+<div class="stage-tools"><button id="isolateBtn" aria-label="Aislar estructura activa" title="Aislar estructura" aria-pressed="false">◎</button><button id="zoomIn" aria-label="Acercar modelo" title="Acercar">+</button><button id="zoomOut" aria-label="Alejar modelo" title="Alejar">−</button><button id="resetView" aria-label="Restablecer orientación y zoom" title="Restablecer vista">↺</button></div>
+<div id="structureCard" class="structure-card" hidden><div class="structure-dot"></div><div><strong id="structureName"></strong><p id="structureDesc"></p></div><button id="closeStructure" aria-label="Ocultar etiqueta seleccionada">×</button></div>
+<div class="orbit-hint">ARRASTRA PARA GIRAR <span>·</span> + / − PARA ZOOM</div></div>
+<div class="structure-bar"><label for="structures">Explorar estructuras</label><select id="structures" aria-label="Selecciona una estructura del modelo"></select><button id="isolateText" class="smallbtn">Aislar</button><button id="allLabels" class="smallbtn" aria-pressed="false">Ver etiquetas</button></div>
+<div class="timeline"><span id="motionLabel">Línea temporal del proceso</span><input id="motion" type="range" min="0" max="100" value="100" aria-label="Progreso del movimiento de la etapa"><output id="motionValue">100 %</output></div>
+</section>
+</div>
+<div class="transport"><div class="transport-left"><button id="restart" class="navbtn" title="Reiniciar este proceso">↶</button><button id="prev" class="navbtn" aria-label="Etapa anterior">← <span>Anterior</span></button><button id="play" class="playbtn" aria-label="Reproducir recorrido automático" aria-pressed="false">▶ Reproducir</button><label for="speed" class="sr-only">Segundos por etapa</label><select id="speed" title="Duración por etapa"><option value="4">4 s / etapa</option><option value="8" selected>8 s / etapa</option><option value="15">15 s / etapa</option></select></div><span id="playStatus" class="play-status" role="status"></span><div class="step-trail" id="stepTrail" aria-label="Etapas de este tema"></div><button id="next" class="primary next">Siguiente <span>→</span></button></div>
+<footer class="bottom"><span id="progressText"></span><span>Modelos esquemáticos · <button id="modelBtn">Ver límites</button></span><span class="keyboard">← → Avanzar · F Pantalla completa · Espacio Reproducir</span></footer>
+</main>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="infoDialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="iconbtn close-dialog" aria-label="Cerrar ventana">×</button></div><div id="dialogBody" class="dialog-body"></div></dialog>
+<dialog id="quizDialog"><div class="dialog-head"><div><span class="eyebrow">COMPRUEBA LO APRENDIDO</span><h2>Autoevaluación</h2></div><button class="iconbtn close-dialog" aria-label="Cerrar autoevaluación">×</button></div><div id="quizBody" class="dialog-body"></div></dialog>
+<noscript>Activa JavaScript para usar los modelos 3D. También puedes abrir documentos/Guion_Ciclo_Celular.pdf para consultar el contenido completo.</noscript>
+</body></html>
